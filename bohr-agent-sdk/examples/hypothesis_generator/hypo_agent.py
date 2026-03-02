@@ -10,7 +10,13 @@ Uses the Bohrium Science Agent SDK to:
 
 Usage:
     python hypo_agent.py --experiment "Compare CNN, RNN, Transformer on CIFAR-10"
+    python hypo_agent.py --experiment "Effect of learning rate on model convergence" --max-papers 10
+    python hypo_agent.py --dry-run --experiment "Transformer vs LSTM for time series"
     python hypo_agent.py          # interactive mode (prompts for input)
+
+Dry Run Mode:
+    Use --dry-run flag to simulate the workflow without making API calls.
+    Shows generated queries, expected workflow, and output structure.
 
 Requirements (install if missing):
     pip install litellm arxiv python-dotenv requests beautifulsoup4
@@ -395,6 +401,146 @@ def save_outputs(experiment: str, papers: List[Dict], hypotheses: List[Dict]):
     return json_path, txt_path, report
 
 
+# ─── Dry Run Mode ────────────────────────────────────────────────────────────────
+
+def perform_dry_run(experiment: str, max_papers: int = 5):
+    """
+    Simulates the hypothesis generation workflow without making actual API calls.
+    Shows what queries would be generated, what steps would be executed, and 
+    what output files would be created.
+    """
+    print("\n" + "=" * 72)
+    print("  DRY RUN MODE - No API calls will be made")
+    print("=" * 72)
+    
+    print(f"\n[*] Experiment: {experiment}")
+    print(f"[*] Max Papers per Query: {max_papers}")
+    
+    has_llm = bool(DEEPSEEK_API_KEY)
+    print(f"[*] LLM Available: {'Yes (' + MODEL + ')' if has_llm else 'No (will use rule-based fallback)'}")
+    print(f"[*] Sources: Bohrium Science Navigator + arXiv")
+    
+    # Step 1: Show query generation
+    print("\n" + "=" * 72)
+    print("[STEP 1/4] SEARCH QUERY GENERATION")
+    print("=" * 72)
+    
+    # Generate queries using keyword extraction (no LLM call in dry run)
+    words = re.findall(r'\b[A-Za-z][A-Za-z0-9]{3,}\b', experiment)
+    stopwords = {'with', 'from', 'that', 'this', 'have', 'will', 'using', 'compare',
+                 'comparing', 'analysis', 'analyze', 'implement', 'based', 'dataset'}
+    keywords = [w for w in words if w.lower() not in stopwords][:6]
+    
+    queries = [
+        " ".join(keywords[:4]) + " machine learning",
+        " ".join(keywords[:3]) + " deep learning survey",
+        " ".join(keywords[1:5]) + " performance comparison",
+    ]
+    
+    print("\nGenerated queries (keyword-based simulation):")
+    for i, q in enumerate(queries, 1):
+        print(f"  Q{i}: {q}")
+    
+    if has_llm:
+        print("\n  Note: In actual run, queries would be refined using LLM")
+    
+    # Step 2: Show paper fetching simulation
+    print("\n" + "=" * 72)
+    print("[STEP 2/4] PAPER FETCHING SIMULATION")
+    print("=" * 72)
+    
+    total_papers = 0
+    for i, query in enumerate(queries, 1):
+        print(f"\n  Query {i}: '{query}'")
+        print(f"    [Bohrium] Would fetch up to {max_papers} papers")
+        print(f"    [arXiv]   Would fetch up to {max_papers} papers")
+        # Estimate 3-4 papers per query on average
+        estimated = min(max_papers * 2, 8)
+        total_papers += estimated
+        print(f"    Estimated: ~{estimated} unique papers from this query")
+    
+    print(f"\n  Total estimated unique papers: ~{total_papers}")
+    
+    # Step 3: Show hypothesis generation
+    print("\n" + "=" * 72)
+    print("[STEP 3/4] HYPOTHESIS GENERATION")
+    print("=" * 72)
+    
+    if has_llm:
+        print("\n  Method: LLM-based (DeepSeek)")
+        print("  Process:")
+        print("    1. Send experiment description + paper abstracts to LLM")
+        print("    2. LLM analyzes research findings and generates structured hypotheses")
+        print("    3. Expected: 4-5 hypotheses with detailed metrics and rationale")
+    else:
+        print("\n  Method: Rule-based fallback")
+        print("  Process:")
+        print("    1. Extract key insights from paper abstracts")
+        print("    2. Generate hypotheses using templates")
+        print("    3. Expected: 3-4 hypotheses based on common experimental aspects")
+    
+    print("\n  Each hypothesis will include:")
+    print("    - ID and aspect (e.g., 'H1', 'Model Performance')")
+    print("    - Hypothesis statement")
+    print("    - Expected metrics (e.g., accuracy, F1-score)")
+    print("    - Null hypothesis (H0)")
+    print("    - Alternate hypothesis (H1)")
+    print("    - Rationale based on literature")
+    
+    # Step 4: Show output files
+    print("\n" + "=" * 72)
+    print("[STEP 4/4] OUTPUT FILES")
+    print("=" * 72)
+    
+    slug = re.sub(r'[^\w]', '_', experiment[:40]).strip('_').lower()
+    
+    json_path = os.path.join(OUTPUT_DIR, f"hypotheses_{slug}.json")
+    txt_path = os.path.join(OUTPUT_DIR, f"report_{slug}.txt")
+    paper_cache = os.path.join(PAPER_DIR, f"{slug}_papers.json")
+    
+    print("\n  Files that would be created:")
+    print(f"\n  1. JSON Data:")
+    print(f"     {json_path}")
+    print("     Contains structured hypotheses + paper metadata")
+    
+    print(f"\n  2. Text Report:")
+    print(f"     {txt_path}")
+    print("     Human-readable report with all hypotheses and references")
+    
+    print(f"\n  3. Paper Cache:")
+    print(f"     {paper_cache}")
+    print("     Raw paper data from Bohrium + arXiv")
+    
+    # Show sample output structure
+    print("\n" + "=" * 72)
+    print("SAMPLE OUTPUT STRUCTURE")
+    print("=" * 72)
+    
+    sample_hypothesis = {
+        "id": "H1",
+        "aspect": "Model Performance",
+        "hypothesis": f"In the {experiment}, the primary model will achieve significantly better performance compared to baseline approaches.",
+        "expected_metrics": {
+            "accuracy": "> 85%",
+            "training_time": "< 10 hours",
+            "inference_latency": "< 100ms"
+        },
+        "null_hypothesis": "There is no significant difference between models.",
+        "alternate_hypothesis": "The proposed approach shows statistically significant improvement (p < 0.05).",
+        "rationale": "Based on recent literature findings from similar experiments, this approach is expected to leverage architectural advantages."
+    }
+    
+    print("\nExample Hypothesis JSON:")
+    print(json.dumps(sample_hypothesis, indent=2))
+    
+    print("\n" + "=" * 72)
+    print("DRY RUN COMPLETE")
+    print("=" * 72)
+    print("\nTo execute the actual run, remove the --dry-run flag:")
+    print(f'  python hypo_agent.py --experiment "{experiment}"')
+    print("\n")
+
+
 # ─── Main Pipeline ───────────────────────────────────────────────────────────────
 
 def main():
@@ -413,6 +559,11 @@ def main():
         default=5,
         help="Max papers to fetch per query (default: 5)"
     )
+    parser.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Perform a dry run without making API calls (shows what would happen)"
+    )
     args = parser.parse_args()
 
     print("\n[*] Bohrium Universal Hypothesis Generation Agent")
@@ -427,6 +578,11 @@ def main():
     if not experiment:
         print("[ERROR] No experiment provided. Exiting.")
         sys.exit(1)
+
+    # ── Handle dry run mode ──
+    if args.dry_run:
+        perform_dry_run(experiment, args.max_papers)
+        return
 
     print(f"\n[*] Experiment: {experiment}")
     has_llm = bool(DEEPSEEK_API_KEY)
