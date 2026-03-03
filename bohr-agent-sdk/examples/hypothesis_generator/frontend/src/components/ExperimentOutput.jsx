@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import ReactMarkdown from 'react-markdown'
+import LiquidLoader from './LiquidLoader'
 
 function ExperimentOutput({ papers, design, streaming, complete, error }) {
   const outputRef = useRef(null)
@@ -44,6 +45,15 @@ function ExperimentOutput({ papers, design, streaming, complete, error }) {
             </div>
           </div>
         </div>
+      </div>
+    )
+  }
+
+  // Show liquid loader when starting generation (fetching papers)
+  if (streaming && !papers.length && !design) {
+    return (
+      <div className="output-container">
+        <LiquidLoader message="Analyzing Research Papers..." />
       </div>
     )
   }

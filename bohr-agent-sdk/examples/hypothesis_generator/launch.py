@@ -122,13 +122,18 @@ def start_backend():
     print("Starting FastAPI server on http://localhost:8000")
     
     try:
+        # Set UTF-8 encoding for Windows compatibility
+        env = os.environ.copy()
+        env['PYTHONIOENCODING'] = 'utf-8'
+        
         proc = subprocess.Popen(
             [sys.executable, "server.py"],
             cwd=BACKEND_DIR,
             stdout=subprocess.PIPE,
             stderr=subprocess.STDOUT,
             text=True,
-            bufsize=1
+            bufsize=1,
+            env=env
         )
         processes.append(proc)
         
@@ -155,13 +160,15 @@ def start_frontend():
     print("Starting React app on http://localhost:3000")
     
     try:
+        # Use shell=True on Windows for npm
         proc = subprocess.Popen(
             ["npm", "run", "dev"],
             cwd=FRONTEND_DIR,
             stdout=subprocess.PIPE,
             stderr=subprocess.STDOUT,
             text=True,
-            bufsize=1
+            bufsize=1,
+            shell=True
         )
         processes.append(proc)
         
