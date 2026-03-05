@@ -245,13 +245,16 @@ Format with clear markdown headings and bullet points.
                 "model": self.model,
                 "prompt": prompt,
                 "temperature": OLLAMA_TEMPERATURE,
+                "top_p": 0.9,
+                "num_predict": 4096,
+                "repeat_penalty": 1.1,
                 "stream": False
             }
             
             response = requests.post(
                 self.ollama_url, 
                 json=payload, 
-                timeout=120  # 2 minute timeout for complex generation
+                timeout=180  # 3 minute timeout for complex generation
             )
             
             response.raise_for_status()

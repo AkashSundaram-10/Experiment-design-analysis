@@ -71,6 +71,9 @@ def call_llm(system_prompt: str, user_prompt: str, expect_json: bool = False) ->
             messages=messages,
             api_key=DEEPSEEK_API_KEY,
             temperature=0.4,
+            max_tokens=4096,
+            top_p=0.9,
+            frequency_penalty=0.1,
         )
         return response.choices[0].message.content.strip()
     except ImportError:

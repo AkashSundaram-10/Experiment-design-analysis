@@ -43,7 +43,9 @@ Generate realistic, scientifically plausible values. x and y arrays must have 50
 
         response = client.messages.create(
             model="claude-sonnet-4-20250514",
-            max_tokens=2000,
+            max_tokens=4096,
+            temperature=0.3,
+            top_p=0.9,
             system=SYSTEM,
             messages=[{"role": "user", "content": prompt}]
         )
@@ -93,9 +95,11 @@ Generate realistic scientific data with 50-200 data points in arrays."""
                 "model": OLLAMA_MODEL,
                 "prompt": prompt,
                 "temperature": 0.3,
+                "top_p": 0.9,
+                "num_predict": 4096,
                 "stream": False
             },
-            timeout=120
+            timeout=180
         )
         
         if response.status_code == 200:
