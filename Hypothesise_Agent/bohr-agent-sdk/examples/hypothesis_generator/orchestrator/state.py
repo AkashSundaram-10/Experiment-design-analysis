@@ -45,5 +45,12 @@ class PipelineState(BaseModel):
     pdf_path       : Optional[str] = None
     dashboard_path : Optional[str] = None
 
+    # ── L8: Evaluation Agent output ──────────────────────────────
+    eval_report        : Dict[str, Any] = {}
+    eval_passed        : bool = False
+    eval_overall_score : float = 0.0
+    refinement_cycles  : int = 0
+    refinement_log     : List[str] = []
+
     # ── Shared logs ───────────────────────────────────────────────
     pipeline_log : List[str] = []

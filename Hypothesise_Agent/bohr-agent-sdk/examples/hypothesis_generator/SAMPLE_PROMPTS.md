@@ -221,6 +221,258 @@ Design an experiment to evaluate the effectiveness of vision transformers vs con
 
 ---
 
+## ⚡ Electrical Engineering Prompts
+
+### Power Systems
+
+**Renewable Energy Integration**
+```
+Analyze the effect of battery energy storage system capacity on grid frequency stability when integrating 40% solar PV penetration into a distribution network
+```
+
+**Power Quality**
+```
+Compare active power filter topologies (shunt APF vs series APF vs hybrid APF) for harmonic distortion mitigation in non-linear industrial loads
+```
+
+**Smart Grid**
+```
+Evaluate demand-side management algorithms (price-based vs incentive-based) for peak load reduction in a smart grid with high EV charging density
+```
+
+### Electronics & Signal Processing
+
+**Amplifier Design**
+```
+Investigate the trade-off between gain, bandwidth, and noise figure in CMOS low-noise amplifier design for 5G sub-6GHz receiver front-ends
+```
+
+**ADC Performance**
+```
+Compare sigma-delta vs successive approximation register ADC architectures for accuracy and power consumption in wearable IoT sensor nodes
+```
+
+**Signal Filtering**
+```
+Evaluate adaptive filtering algorithms (LMS, RLS, Kalman) for real-time noise cancellation in ECG signal acquisition systems
+```
+
+### Electromagnetics & Antennas
+
+**Antenna Design**
+```
+Compare patch antenna, dipole, and helical antenna configurations for miniaturized implantable medical device communication at 2.4 GHz MICS band
+```
+
+**EMI Shielding**
+```
+Investigate the effectiveness of graphene-based composite materials vs traditional metallic enclosures for electromagnetic interference shielding in high-frequency PCB designs
+```
+
+### Power Electronics
+
+**DC-DC Converters**
+```
+Compare efficiency and thermal performance of GaN vs SiC MOSFET-based synchronous buck converters at 1 MHz switching frequency for EV on-board chargers
+```
+
+**Motor Drives**
+```
+Evaluate field-oriented control vs direct torque control strategies for permanent magnet synchronous motor efficiency in electric vehicle traction applications
+```
+
+### Control Systems
+
+**PID vs Advanced Control**
+```
+Compare PID, model predictive control, and fuzzy logic controllers for temperature regulation in a chemical reactor with nonlinear dynamics and time-varying delays
+```
+
+**Autonomous Systems**
+```
+Investigate the impact of sensor fusion strategies (Kalman filter vs particle filter vs EKF) on state estimation accuracy for a quadrotor UAV under wind disturbance
+```
+
+---
+
+## 🧬 Biology & Life Sciences Prompts
+
+### Molecular Biology
+
+**Gene Expression**
+```
+Investigate the effect of CRISPR-Cas9 guide RNA design parameters on off-target editing frequency in human HEK293 cell lines using whole-genome sequencing
+```
+
+**Protein Folding**
+```
+Compare AlphaFold2 vs RoseTTAFold vs traditional homology modeling accuracy for predicting membrane protein structures relevant to drug binding pockets
+```
+
+**Epigenetics**
+```
+Analyze the relationship between DNA methylation patterns at CpG islands and gene silencing in cancer cells versus normal tissue across different tumor types
+```
+
+### Cell Biology
+
+**Cell Signaling**
+```
+Evaluate the role of mTOR pathway activation vs AMPK-mediated autophagy in cellular response to nutrient deprivation in pancreatic beta cells
+```
+
+**Cell Migration**
+```
+Compare 2D scratch assay vs 3D transwell migration to quantify the effect of extracellular matrix stiffness on breast cancer cell invasiveness
+```
+
+**Mitochondrial Function**
+```
+Investigate the impact of reactive oxygen species accumulation on mitochondrial membrane potential and apoptosis initiation in neurons under oxidative stress
+```
+
+### Microbiology & Immunology
+
+**Antibiotic Resistance**
+```
+Analyze biofilm formation dynamics and antibiotic tolerance in Pseudomonas aeruginosa under sub-inhibitory ciprofloxacin concentrations using time-lapse microscopy
+```
+
+**Vaccine Immunogenicity**
+```
+Compare mRNA lipid nanoparticle vs adenoviral vector vaccine platforms for T-cell and B-cell response durability against SARS-CoV-2 variants
+```
+
+**Microbiome**
+```
+Investigate dietary fiber fermentation by gut microbiota and short-chain fatty acid production effects on intestinal epithelial barrier integrity in a germ-free mouse model
+```
+
+### Ecology & Environmental Biology
+
+**Ecosystem Impact**
+```
+Evaluate the effect of microplastic particle size and concentration on feeding behavior, reproduction, and mortality in Daphnia magna as a freshwater indicator species
+```
+
+**Plant Biology**
+```
+Compare drought tolerance mechanisms in C3 vs C4 plants under progressive water deficit: stomatal conductance, ABA signaling, and osmotic adjustment
+```
+
+**Biodiversity**
+```
+Investigate the relationship between habitat fragmentation corridor width and gene flow frequency in threatened butterfly populations using population genomics
+```
+
+### Biomedical Engineering
+
+**Biomaterials**
+```
+Compare hydroxyapatite-coated titanium vs PEEK implants for osseointegration rate and mechanical stability in load-bearing orthopedic applications
+```
+
+**Drug Delivery**
+```
+Evaluate pH-responsive chitosan nanoparticles vs liposomal carriers for doxorubicin encapsulation efficiency and controlled release in tumor microenvironment pH conditions
+```
+
+**Biosensors**
+```
+Design an experiment comparing electrochemical, optical, and piezoelectric biosensor platforms for point-of-care detection sensitivity of Troponin I cardiac biomarker
+```
+
+---
+
+## 🏗️ Civil Engineering Prompts
+
+### Structural Engineering
+
+**Beam & Column Analysis**
+```
+Analyze the effect of steel fiber volume fraction (0.5%–2%) on flexural toughness and crack propagation in ultra-high-performance concrete beams under four-point bending
+```
+
+**Seismic Performance**
+```
+Compare base isolation systems (lead rubber bearing vs friction pendulum) vs conventional moment-resisting frames for building performance at varying seismic intensities
+```
+
+**Bridge Engineering**
+```
+Evaluate fatigue life and load distribution efficiency of prestressed concrete vs steel composite girder bridges under AASHTO HL-93 truck loading over 50-year service period
+```
+
+### Geotechnical Engineering
+
+**Soil Stabilization**
+```
+Investigate the effect of fly ash and lime blend ratio on unconfined compressive strength, plasticity index, and CBR value of expansive black cotton soil for road subgrade
+```
+
+**Foundation Design**
+```
+Compare settlement behavior and bearing capacity of isolated footings vs mat foundation vs pile raft system for a 20-story building on soft marine clay
+```
+
+**Slope Stability**
+```
+Analyze rainfall intensity and duration thresholds triggering shallow landslides in residual laterite soil slopes using physical models and limit equilibrium methods
+```
+
+### Transportation Engineering
+
+**Pavement Performance**
+```
+Evaluate the effect of reclaimed asphalt pavement (RAP) content (20%–50%) on rutting resistance, fatigue life, and low-temperature cracking in hot-mix asphalt mixtures
+```
+
+**Traffic Flow**
+```
+Compare fixed-time vs adaptive traffic signal control algorithms (SCOOT, SCATS) for intersection delay reduction under mixed autonomous and human-driven vehicle traffic
+```
+
+**Road Safety**
+```
+Investigate the relationship between road geometric design parameters (horizontal curve radius, superelevation, sight distance) and crash frequency on rural two-lane highways
+```
+
+### Environmental & Water Resources
+
+**Water Treatment**
+```
+Compare coagulation-flocculation, membrane bioreactor, and electrocoagulation processes for removal efficiency of pharmaceutical micropollutants from municipal wastewater
+```
+
+**Stormwater Management**
+```
+Evaluate green infrastructure interventions (bioretention cells vs permeable pavements vs green roofs) for peak flow attenuation and pollutant load reduction in urban watersheds
+```
+
+**Groundwater**
+```
+Analyze the impact of aquifer heterogeneity and pumping rate on saltwater intrusion extent in coastal unconfined aquifers using numerical groundwater modelling (MODFLOW)
+```
+
+### Construction Materials
+
+**Concrete Mix Design**
+```
+Compare supplementary cementitious materials (fly ash, GGBS, silica fume) at 30% cement replacement on compressive strength development, durability, and embodied carbon of concrete
+```
+
+**Smart Materials**
+```
+Investigate the self-healing efficiency of bacteria-based concrete (Bacillus subtilis) vs crystalline admixture method for crack closure and strength recovery after controlled cracking
+```
+
+**Sustainable Construction**
+```
+Evaluate compressed earth blocks vs autoclaved aerated concrete vs conventional fired clay bricks on thermal mass, compressive strength, and embodied energy for low-cost housing
+```
+
+---
+
 ## 🔬 How to Use These Prompts
 
 ### In the UI:

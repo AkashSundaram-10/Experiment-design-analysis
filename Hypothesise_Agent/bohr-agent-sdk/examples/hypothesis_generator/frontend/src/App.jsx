@@ -3,6 +3,7 @@ import ExperimentForm from './components/ExperimentForm'
 import ExperimentOutput from './components/ExperimentOutput'
 import SimulationRunner from './components/SimulationRunner'
 import SimulationResults from './components/SimulationResults'
+import EvaluationDashboard from './components/EvaluationDashboard'
 import StatusBar from './components/StatusBar'
 import './App.css'
 
@@ -18,7 +19,7 @@ function App() {
   })
   const [simulation, setSimulation] = useState(null)
   const [currentTopic, setCurrentTopic] = useState('')
-  const [activeView, setActiveView] = useState('design') // 'design' or 'simulation'
+  const [activeView, setActiveView] = useState('design') // 'design' | 'simulation' | 'evaluation'
 
   // Check backend health on mount
   useEffect(() => {
@@ -178,6 +179,31 @@ function App() {
 
       <StatusBar status={status} onRefresh={checkHealth} />
 
+      {/* ── Top-level navigation ───────────────────────────────── */}
+      <nav className="app-nav">
+        <button
+          className={`app-nav-btn ${activeView !== 'evaluation' ? 'active' : ''}`}
+          onClick={() => setActiveView(simulation ? 'simulation' : 'design')}
+        >
+          🔬 Lab
+        </button>
+        <button
+          className={`app-nav-btn ${activeView === 'evaluation' ? 'active' : ''}`}
+          onClick={() => setActiveView('evaluation')}
+        >
+          📊 Evaluation
+        </button>
+      </nav>
+
+      {/* ── Evaluation view ─────────────────────────────────────── */}
+      {activeView === 'evaluation' && (
+        <div className="eval-page">
+          <EvaluationDashboard simulation={simulation} design={output.design} />
+        </div>
+      )}
+
+      {/* ── Lab view ────────────────────────────────────────────── */}
+      {activeView !== 'evaluation' && (
       <div className="app-container">
         <div className="sidebar">
           <ExperimentForm 
@@ -225,6 +251,7 @@ function App() {
           )}
         </div>
       </div>
+      )} {/* end lab view */}
 
       {/* Simulation Runner Modal */}
       {showSimulationRunner && (

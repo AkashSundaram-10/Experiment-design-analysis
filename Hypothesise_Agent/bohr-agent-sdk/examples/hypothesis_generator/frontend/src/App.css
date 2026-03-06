@@ -4,6 +4,37 @@
   flex-direction: column;
 }
 
+/* ── Top navigation bar ─────────────────────────────────────────── */
+.app-nav {
+  display: flex;
+  gap: 4px;
+  padding: 8px 24px 0;
+  border-bottom: 1px solid var(--border-color);
+  background: rgba(0, 0, 0, 0.4);
+}
+.app-nav-btn {
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--text-tertiary);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 10px 18px;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+  margin-bottom: -1px;
+  letter-spacing: 0.5px;
+}
+.app-nav-btn:hover  { color: var(--text-secondary); }
+.app-nav-btn.active { color: var(--primary-color); border-bottom-color: var(--primary-color); }
+
+/* ── Evaluation full-page container ────────────────────────────── */
+.eval-page {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+}
+
 .app-header {
   background: linear-gradient(135deg, rgba(0, 217, 255, 0.1) 0%, rgba(168, 85, 247, 0.1) 100%);
   border-bottom: 2px solid var(--border-glow);
@@ -707,5 +738,155 @@
   display: flex;
   align-items: center;
   gap: 1rem;
+}
+
+.workflow-stepper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 2rem 0.5rem;
+  gap: 0;
+  background: rgba(0, 0, 0, 0.3);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.ws-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  position: relative;
+  flex: 1;
+  max-width: 160px;
+}
+
+.ws-connector {
+  position: absolute;
+  top: 16px;
+  right: calc(50% + 18px);
+  left: calc(-50% + 18px);
+  height: 2px;
+  background: var(--border-color);
+  transition: background 0.4s ease;
+}
+
+.ws-connector.done {
+  background: var(--success-color);
+  box-shadow: 0 0 6px rgba(0, 255, 136, 0.5);
+}
+
+.ws-circle {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  border: 2px solid var(--border-color);
+  background: var(--surface-elevated);
+  color: var(--text-tertiary);
+  transition: border-color 0.3s, background 0.3s, box-shadow 0.3s, color 0.3s;
+  z-index: 1;
+}
+
+.ws-step.active .ws-circle {
+  border-color: var(--primary-color);
+  background: rgba(0, 217, 255, 0.12);
+  color: var(--primary-color);
+  box-shadow: 0 0 12px rgba(0, 217, 255, 0.4);
+}
+
+.ws-step.done .ws-circle {
+  border-color: var(--success-color);
+  background: rgba(0, 255, 136, 0.12);
+  color: var(--success-color);
+  box-shadow: 0 0 10px rgba(0, 255, 136, 0.3);
+}
+
+.ws-label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+  transition: color 0.3s;
+}
+
+.ws-step.active .ws-label { color: var(--primary-color); }
+.ws-step.done  .ws-label  { color: var(--success-color); }
+
+/* ══════════════════════════════════════════════════════════════
+   DOMAIN CHIPS
+══════════════════════════════════════════════════════════════ */
+
+.domain-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.domain-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0.35rem 0.8rem;
+  border-radius: 20px;
+  border: 1.5px solid var(--border-color);
+  background: var(--surface-elevated);
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  letter-spacing: 0.03em;
+  transition: border-color 0.2s, background 0.2s, box-shadow 0.2s, color 0.2s, transform 0.15s;
+}
+
+.domain-chip:hover:not(:disabled) {
+  border-color: var(--chip-color, var(--primary-color));
+  color: var(--chip-color, var(--primary-color));
+  background: color-mix(in srgb, var(--chip-color, var(--primary-color)) 10%, transparent);
+  transform: translateY(-1px);
+}
+
+.domain-chip.active {
+  border-color: var(--chip-color, var(--primary-color));
+  color: var(--chip-color, var(--primary-color));
+  background: color-mix(in srgb, var(--chip-color, var(--primary-color)) 14%, transparent);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--chip-color, var(--primary-color)) 40%, transparent);
+}
+
+.domain-chip:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.chip-icon { font-size: 0.95rem; }
+.chip-label { font-size: 0.76rem; }
+
+/* ══════════════════════════════════════════════════════════════
+   CHARACTER COUNT + ANIMATED BUTTON
+══════════════════════════════════════════════════════════════ */
+
+.char-count {
+  float: right;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--text-tertiary);
+  letter-spacing: 0.04em;
+  transition: color 0.2s;
+}
+.char-count.warn { color: var(--warning-color); }
+
+.btn-running {
+  background: linear-gradient(90deg, var(--secondary-color), var(--primary-color), var(--secondary-color)) !important;
+  background-size: 200% !important;
+  animation: btn-sweep 1.8s linear infinite !important;
+}
+
+@keyframes btn-sweep {
+  0%   { background-position: 0% center; }
+  100% { background-position: 200% center; }
 }
 

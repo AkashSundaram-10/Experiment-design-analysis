@@ -438,6 +438,55 @@ async def run_simulation_endpoint(request: SimulationRequest):
         raise HTTPException(status_code=500, detail=f"Simulation failed: {str(e)}")
 
 
+
+# ─── Eval Report Endpoints ───────────────────────────────────────────────
+
+EVAL_OUTPUT_DIR = os.path.join(os.path.dirname(__file__), "..", "output")
+
+
+@app.get("/api/eval-reports")
+async def list_eval_reports():
+    """List all saved evaluation reports (summary list for sidebar)."""
+    try:
+        os.makedirs(EVAL_OUTPUT_DIR, exist_ok=True)
+        reports = []
+        for fname in sorted(os.listdir(EVAL_OUTPUT_DIR), reverse=True):
+            if fname.startswith("eval_") and fname.endswith(".json"):
+                fpath = os.path.join(EVAL_OUTPUT_DIR, fname)
+                try:
+                    with open(fpath, "r", encoding="utf-8") as f:
+                        data = json.load(f)
+                    reports.append({
+                        "run_id"       : data.get("run_id", fname),
+                        "overall_score": data.get("overall_score", 0),
+                        "eval_passed"  : data.get("eval_passed", False),
+                        "evaluated_at" : data.get("evaluated_at", ""),
+                    })
+                except Exception:
+                    continue
+        return {"reports": reports}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@app.get("/api/eval-reports/{run_id}")
+async def get_eval_report(run_id: str):
+    """Return the full eval report JSON for a given run_id."""
+    try:
+        # Sanitise run_id to prevent path traversal
+        safe_id = "".join(c for c in run_id if c.isalnum() or c in ("_", "-"))
+        fpath = os.path.join(EVAL_OUTPUT_DIR, f"eval_{safe_id}.json")
+        if not os.path.exists(fpath):
+            raise HTTPException(status_code=404, detail=f"Report not found: {run_id}")
+        with open(fpath, "r", encoding="utf-8") as f:
+            data = json.load(f)
+        return data
+    except HTTPException:
+        raise
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
 if __name__ == "__main__":
     import uvicorn
     print("\n" + "="*70)

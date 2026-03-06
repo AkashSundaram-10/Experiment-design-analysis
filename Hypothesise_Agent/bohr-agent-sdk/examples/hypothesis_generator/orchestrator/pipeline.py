@@ -16,6 +16,8 @@ from orchestrator.agents import (
     l6_memory,
     l7_review,
 )
+from orchestrator.agents.l8_evaluator import run_l8, generate_eval_dashboard
+from orchestrator.refinement_engine import run_refinement_loop
 
 # ── Shared LLM for Claude-backed agents (L1, L3, L4, L5, L6, L7) ─────────────
 # L2 uses Ollama (llama3) internally with a Claude fallback.
@@ -87,7 +89,38 @@ def run_pipeline(research_question: str, verbose: bool = True) -> PipelineState:
             # ── L7: Review & Evaluation ──────────────────────────
             print("\n[ORCHESTRATOR] → L7: Review & Evaluation Agent")
             state = l7_review.run_l7(state, SHARED_LLM, cb_list)
+            # ── L8: Evaluation Agent ─────────────────────────────────────────────────
+            print("\n[ORCHESTRATOR] → L8: Evaluation Agent")
+            state = run_l8(state, SHARED_LLM, cb_list)
+            print(f"\n[ORCHESTRATOR] Eval score: {state.eval_overall_score:.2%} | "
+                  f"Passed: {state.eval_passed}")
 
+            # ── Refinement loop (if eval failed) ─────────────────────────────────────
+            if not state.eval_passed:
+                print("\n[ORCHESTRATOR] ↩ Eval failed — entering refinement loop")
+                state = run_refinement_loop(state, SHARED_LLM, cb_list)
+
+            # ── Save eval dashboard (HTML + JSON) ────────────────────────────────────
+            import os, json as _json
+            out_dir   = os.path.join(os.path.dirname(__file__), "..", "output")
+            os.makedirs(out_dir, exist_ok=True)
+
+            # HTML visual report
+            html      = generate_eval_dashboard(state.eval_report, state.pipeline_log)
+            eval_path = os.path.join(out_dir, f"eval_{state.run_id}.html")
+            with open(eval_path, "w", encoding="utf-8") as f:
+                f.write(html)
+
+            # JSON data (consumed by React eval dashboard)
+            eval_json_path = os.path.join(out_dir, f"eval_{state.run_id}.json")
+            full_report    = dict(state.eval_report)
+            full_report["pipeline_log"] = state.pipeline_log
+            with open(eval_json_path, "w", encoding="utf-8") as f:
+                _json.dump(full_report, f, indent=2, default=str)
+
+            state.dashboard_path = eval_path
+            print(f"[ORCHESTRATOR] Eval dashboard saved: {eval_path}")
+            print(f"[ORCHESTRATOR] Eval JSON saved:      {eval_json_path}")
             break  # success
 
         except Exception as e:
@@ -98,10 +131,13 @@ def run_pipeline(research_question: str, verbose: bool = True) -> PipelineState:
 
     print(f"\n{'='*60}")
     print(f"  PIPELINE COMPLETE")
-    print(f"  Status   : {state.status}")
-    print(f"  Verdict  : {state.review_verdict.get('verdict', '?')}")
-    print(f"  Score    : {state.review_verdict.get('overall_score', '?')}/10")
-    print(f"  PDF      : {state.pdf_path}")
-    print(f"  Animation: {state.html_animation_path}")
+    print(f"  Status      : {state.status}")
+    print(f"  Verdict     : {state.review_verdict.get('verdict', '?')}")
+    print(f"  Score       : {state.review_verdict.get('overall_score', '?')}/10")
+    print(f"  Eval Score  : {state.eval_overall_score:.2%} ({'PASSED' if state.eval_passed else 'FAILED'})")
+    print(f"  Refinements : {state.refinement_cycles} cycle(s)")
+    print(f"  PDF         : {state.pdf_path}")
+    print(f"  Animation   : {state.html_animation_path}")
+    print(f"  Eval Report : {state.dashboard_path}")
     print(f"{'='*60}\n")
     return state

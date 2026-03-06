@@ -36,74 +36,93 @@
 .results-badges {
   display: flex;
   gap: 0.5rem;
+  flex-wrap: wrap;
 }
 
 .status-badge,
 .engine-badge,
 .domain-badge {
-  padding: 0.5rem 1rem;
+  padding: 0.35rem 0.85rem;
   border-radius: 20px;
-  font-size: 0.875rem;
+  font-size: 0.78rem;
   font-weight: 600;
+  letter-spacing: 0.04em;
 }
 
 .status-badge {
-  background: #f3f4f6;
+  background: var(--surface-elevated);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-color);
 }
 
 .status-badge.status-success {
-  background: #d1fae5;
-  color: #065f46;
+  background: rgba(0, 255, 136, 0.1);
+  color: var(--success-color);
+  border: 1px solid rgba(0, 255, 136, 0.3);
+  box-shadow: 0 0 8px rgba(0, 255, 136, 0.2);
 }
 
 .status-badge.status-fallback {
-  background: #fef3c7;
-  color: #92400e;
+  background: rgba(255, 170, 0, 0.1);
+  color: var(--warning-color);
+  border: 1px solid rgba(255, 170, 0, 0.3);
 }
 
 .status-badge.status-failed {
-  background: #fee2e2;
-  color: #991b1b;
+  background: rgba(255, 51, 102, 0.1);
+  color: var(--error-color);
+  border: 1px solid rgba(255, 51, 102, 0.3);
 }
 
 .engine-badge {
-  background: #dbeafe;
-  color: #1e40af;
+  background: rgba(0, 217, 255, 0.08);
+  color: var(--primary-color);
+  border: 1px solid var(--border-color);
 }
 
 .domain-badge {
-  background: #e0e7ff;
-  color: #3730a3;
+  background: rgba(168, 85, 247, 0.1);
+  color: var(--secondary-color);
+  border: 1px solid rgba(168, 85, 247, 0.3);
 }
 
 .sim-section {
-  margin-bottom: 2rem;
+  margin-bottom: 1.75rem;
   padding: 1.5rem;
-  background: #f9fafb;
-  border-radius: 8px;
+  background: var(--surface-elevated);
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+  transition: border-color 0.2s;
+}
+
+.sim-section:hover {
+  border-color: var(--border-glow);
 }
 
 .sim-section h3 {
   margin: 0 0 1rem 0;
-  font-size: 1.3rem;
-  color: #374151;
+  font-size: 0.75rem;
+  color: var(--primary-color);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
 }
 
 /* Hypothesis */
 .hypothesis-section p {
-  font-size: 1.1rem;
-  line-height: 1.6;
-  color: #4b5563;
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--text-primary);
 }
 
 /* Confidence Score */
 .confidence-bar-container {
   width: 100%;
-  height: 40px;
-  background: #e5e7eb;
-  border-radius: 20px;
+  height: 36px;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 18px;
   overflow: hidden;
   margin: 1rem 0;
+  border: 1px solid var(--border-color);
 }
 
 .confidence-bar {
@@ -112,53 +131,69 @@
   align-items: center;
   justify-content: flex-end;
   padding-right: 1rem;
-  transition: width 0.5s ease-out;
+  transition: width 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  background: linear-gradient(90deg, var(--secondary-color) 0%, var(--primary-color) 100%);
+  box-shadow: 0 0 14px var(--primary-glow);
 }
 
 .confidence-value {
-  color: white;
-  font-weight: bold;
-  font-size: 1.1rem;
+  color: #000;
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-shadow: none;
 }
 
 .confidence-description {
-  color: #6b7280;
+  color: var(--text-secondary);
   font-style: italic;
+  font-size: 0.88rem;
 }
 
 /* Numerical Results */
 .numerical-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: 1rem;
 }
 
 .numerical-card {
-  background: white;
-  padding: 1rem;
+  background: var(--surface-color);
+  padding: 1rem 1.2rem;
   border-radius: 8px;
-  border-left: 4px solid #3b82f6;
+  border-left: 3px solid var(--primary-color);
+  border-top: 1px solid var(--border-color);
+  border-right: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.numerical-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 18px rgba(0, 217, 255, 0.15);
 }
 
 .numerical-key {
-  font-size: 0.875rem;
-  color: #6b7280;
-  text-transform: capitalize;
+  font-size: 0.72rem;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
   margin-bottom: 0.5rem;
 }
 
 .numerical-value {
-  font-size: 1.5rem;
+  font-size: 1.4rem;
   font-weight: 700;
-  color: #1f2937;
+  color: var(--primary-color);
 }
 
 .numerical-value pre {
-  font-size: 0.875rem;
-  background: #f3f4f6;
+  font-size: 0.78rem;
+  background: rgba(0, 0, 0, 0.4);
   padding: 0.5rem;
   border-radius: 4px;
   overflow-x: auto;
+  color: var(--text-secondary);
+  border: 1px solid var(--border-color);
 }
 
 /* Nested numerical dict display */
@@ -173,21 +208,21 @@
   justify-content: space-between;
   gap: 0.5rem;
   font-size: 0.8rem;
-  padding: 2px 0;
-  border-bottom: 1px solid #f3f4f6;
+  padding: 3px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
 }
 
 .num-row:last-child { border-bottom: none; }
 
 .num-row dt {
-  color: #6b7280;
+  color: var(--text-secondary);
   text-transform: capitalize;
   flex: 1;
 }
 
 .num-row dd {
   font-weight: 600;
-  color: #1f2937;
+  color: var(--text-primary);
   margin: 0;
   text-align: right;
   font-size: 0.78rem;
@@ -201,43 +236,49 @@
 }
 
 .plot-card {
-  background: white;
+  background: var(--surface-color);
   padding: 1rem;
-  border-radius: 8px;
-  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  border: 1px solid var(--border-glow);
+  box-shadow: 0 0 16px rgba(0, 217, 255, 0.06);
 }
 
 .expand-plot-btn {
   width: 100%;
   padding: 0.5rem;
-  margin-top: 0.5rem;
-  background: #3b82f6;
-  color: white;
-  border: none;
-  border-radius: 4px;
+  margin-top: 0.75rem;
+  background: transparent;
+  color: var(--primary-color);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
   cursor: pointer;
   font-weight: 600;
-  transition: background 0.2s;
+  font-size: 0.82rem;
+  letter-spacing: 0.05em;
+  transition: background 0.2s, border-color 0.2s, box-shadow 0.2s;
 }
 
 .expand-plot-btn:hover {
-  background: #2563eb;
+  background: rgba(0, 217, 255, 0.08);
+  border-color: var(--primary-color);
+  box-shadow: 0 0 12px rgba(0, 217, 255, 0.25);
 }
 
 /* Observations */
 .observations-section {
-  background: linear-gradient(135deg, #fef9c3 0%, #fde68a 40%, #fcd34d 100%);
-  border: 1.5px solid #f59e0b;
+  background: linear-gradient(135deg, rgba(0, 217, 255, 0.05) 0%, rgba(168, 85, 247, 0.05) 100%);
+  border: 1px solid rgba(0, 217, 255, 0.25);
   border-radius: 12px;
   padding: 1.25rem 1.5rem;
-  box-shadow: 0 4px 16px rgba(245, 158, 11, 0.18), inset 0 1px 0 rgba(255,255,255,0.6);
+  box-shadow: 0 4px 20px rgba(0, 217, 255, 0.07);
 }
 
 .observations-section h3 {
-  color: #92400e;
-  font-size: 1.1rem;
+  color: var(--primary-color);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
   margin-bottom: 0.75rem;
-  letter-spacing: 0.01em;
 }
 
 .observations-list {
@@ -249,19 +290,18 @@
 .observations-list li {
   padding: 0.75rem 1rem;
   margin-bottom: 0.5rem;
-  background: rgba(255, 255, 255, 0.65);
-  backdrop-filter: blur(4px);
-  border-left: 4px solid #d97706;
+  background: rgba(0, 217, 255, 0.05);
+  border-left: 3px solid var(--primary-color);
   border-radius: 6px;
-  color: #78350f;
-  font-weight: 500;
-  box-shadow: 0 1px 4px rgba(180, 120, 0, 0.1);
+  color: var(--primary-color);
+  font-size: 0.93rem;
+  line-height: 1.55;
   transition: background 0.2s, transform 0.15s;
 }
 
 .observations-list li:hover {
-  background: rgba(255, 255, 255, 0.9);
-  transform: translateX(4px);
+  background: rgba(0, 217, 255, 0.1);
+  transform: translateX(5px);
 }
 
 .observations-list li:last-child {
