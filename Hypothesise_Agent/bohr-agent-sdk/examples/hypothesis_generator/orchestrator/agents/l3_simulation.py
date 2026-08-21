@@ -1,7 +1,7 @@
 """
 L3 — Simulation Agent Bridge
 LangChain wrapper that bridges to the existing simulation_agent/ package.
-Routes the procedure to the correct domain engine and returns structured results.
+Routes the procedure to the correct engine and returns structured results.
 """
 
 from langchain_core.tools import tool
@@ -21,7 +21,7 @@ from simulation_agent.agent import run_simulation as sim_run
 @tool
 def execute_simulation(procedure_json: str) -> str:
     """
-    Runs the full multi-domain simulation (chemistry / biology / physics / CS).
+    Runs the full simulation.
     Input : JSON string of ExperimentProcedure.
     Output: JSON string of SimulationOutput.
     """
@@ -64,7 +64,6 @@ def run_l3(state: PipelineState, llm, callbacks) -> PipelineState:
         texts     = [json.dumps(result.get("numerical_results", {}))],
         metadatas = [{
             "run_id" : state.run_id,
-            "domain" : state.procedure.get("domain", "?"),
             "engine" : result.get("engine_used", "?"),
         }],
     )
